@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Formulario Multipágina Camilo Reynoso Adames - 100549093</title>
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+  <h2>Gestión de Registros</h2>
+
+  <div id="recordsPage" class="form-page active">
+    <h3>Registros Guardados</h3>
+    <button onclick="nuevoRegistro()">Nuevo Registro</button>
+    <table id="tablaRegistros">
+      <thead>
+        <tr><th>Nombre</th><th>Apellido</th><th>Edad</th><th>Acciones</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <form id="multiForm">
+    <!-- page1 -->
+    <div id="page1" class="form-page">
+      <h3>Datos Personales</h3>
+      <label>Nombre</label><input id="nombre" type="text" />
+      <label>Apellido</label><input id="apellido" type="text" />
+      <label>Edad</label><input id="edad" type="number" />
+      <label>Teléfono</label><input id="telefono" type="text" />
+      <div class="buttons">
+        <button type="button" class="secondary" onclick="descartarRegistro()">Descartar</button>
+        <button type="button" onclick="nextPage()">Siguiente</button>
+      </div>
+    </div>
+
+    <!-- page2 familiares -->
+    <div id="page2" class="form-page">
+      <h3>Familiares</h3>
+      <label>Nombre</label><input id="fam_nombre" type="text" />
+      <label>Parentesco</label>
+      <select id="fam_parentesco">
+        <option value="">Seleccione...</option>
+        <option value="Padre">Padre</option>
+        <option value="Madre">Madre</option>
+        <option value="Hermano/a">Hermano/a</option>
+        <option value="Hijo/a">Hijo/a</option>
+        <option value="Otro">Otro</option>
+      </select>
+      <label>Edad</label><input id="fam_edad" type="number" />
+      <button type="button" id="btnAgregarFamiliar" onclick="agregarFamiliar()">Agregar Familiar</button>
+
+      <table id="tablaFamiliares">
+        <thead><tr><th>Nombre</th><th>Parentesco</th><th>Edad</th><th>Acciones</th></tr></thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="buttons">
+        <button type="button" onclick="prevPage()">Anterior</button>
+        <button type="button" class="secondary" onclick="descartarRegistro()">Descartar</button>
+        <button type="button" onclick="nextPage()">Siguiente</button>
+      </div>
+    </div>
+
+    <!-- page3 condiciones -->
+    <div id="page3" class="form-page">
+      <h3>Condiciones de Salud</h3>
+      <label>Enfermedad</label>
+      <select id="enfermedad">
+        <option value="">Seleccione...</option>
+        <option value="Hipertensión">Hipertensión</option>
+        <option value="Diabetes">Diabetes</option>
+        <option value="Asma">Asma</option>
+        <option value="Cardiopatía">Cardiopatía</option>
+      </select>
+      <label>Inicio de la enfermedad</label>
+      <input id="inicioEnfermedad" type="date" onchange="calcularTiempo()" />
+      <p>Tiempo con la enfermedad: <span id="tiempoEnfermedad">0 años</span></p>
+      <button type="button" id="btnAgregarCondicion" onclick="agregarCondicion()">Agregar Condición</button>
+
+      <table id="tablaCondiciones">
+        <thead><tr><th>Enfermedad</th><th>Inicio</th><th>Tiempo</th><th>Acciones</th></tr></thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="buttons">
+        <button type="button" onclick="prevPage()">Anterior</button>
+        <button type="button" class="secondary" onclick="descartarRegistro()">Descartar</button>
+        <button type="button" onclick="nextPage()">Siguiente</button>
+      </div>
+    </div>
+
+    <!-- page4 internamientos -->
+    <div id="page4" class="form-page">
+      <h3>Internamientos</h3>
+      <label>Fecha de inicio</label><input id="fechaInicio" type="date" />
+      <label>Fecha de alta</label><input id="fechaFin" type="date" />
+      <label>Centro Médico</label><input id="centro" type="text" />
+      <label>Diagnóstico</label><input id="diagnostico" type="text" />
+      <button type="button" id="btnAgregarInternamiento" onclick="agregarInternamiento()">Agregar Internamiento</button>
+
+      <table id="tablaInternamientos">
+        <thead><tr><th>Inicio</th><th>Fin</th><th>Centro</th><th>Diagnóstico</th><th>Acciones</th></tr></thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="buttons">
+        <button type="button" onclick="prevPage()">Anterior</button>
+        <button type="button" class="secondary" onclick="descartarRegistro()">Descartar</button>
+        <button type="button" onclick="nextPage()">Siguiente</button>
+      </div>
+    </div>
+
+    <!-- page5 resumen -->
+    <div id="page5" class="form-page">
+      <h3>Resumen del Registro</h3>
+      <div id="resumenHTML"></div>
+      <div class="buttons">
+        <button type="button" onclick="prevPage()">Anterior</button>
+        <button type="button" class="secondary" onclick="descartarRegistro()">Descartar</button>
+        <button type="button" onclick="guardarRegistro()">Guardar</button>
+      </div>
+    </div>
+  </form>
+
+  <div id="viewPage" class="form-page">
+    <h3>Vista del Registro (Solo lectura)</h3>
+    <div id="detalleVista"></div>
+    <div style="margin-top:12px;"><button onclick="volverALista()">Volver</button></div>
+  </div>
+
+<script src="script.js"></script>
+
+
+</body>
+</html>
+
